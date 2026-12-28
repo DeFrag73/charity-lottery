@@ -1,4 +1,8 @@
 .btn {
+  --btn-main: var(--red);
+  --btn-text: var(--white);
+  --btn-hover-text: var(--btn-main);
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6,8 +10,9 @@
   padding: 10px 24px;
   border: 0;
   border-radius: 6px;
-  background: var(--red);
-  color: var(--white);
+  background: var(--btn-main);
+  box-shadow: inset 0 0 0 2px var(--btn-main);
+  color: var(--btn-text);
   font:
     700 16px/1.2 Montserrat,
     Arial,
@@ -15,19 +20,60 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.45s cubic-bezier(0.3, 2.2, 0.5, 1);
 
-  &:hover {
-    filter: brightness(1.15);
+  /* Контур, що розходиться від кнопки після натискання. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--btn-main);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.12, 1.4);
+    transition:
+      transform 0.5s ease-out,
+      opacity 0.5s ease-out;
   }
 
   &.au {
-    background: var(--gold);
-    color: var(--ink);
+    --btn-main: var(--gold);
+    --btn-text: var(--ink);
+    --btn-hover-text: #e3b565;
   }
 
   &.ln {
-    background: none;
-    color: inherit;
-    box-shadow: inset 0 0 0 2px currentColor;
+    background: transparent;
+    color: var(--btn-main);
+  }
+
+  /* Лише для миші: на телефоні hover залипає після дотику. */
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: transparent;
+      color: var(--btn-hover-text);
+    }
+
+    &.ln:hover:not(:disabled) {
+      background: var(--btn-main);
+      color: var(--btn-text);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.93);
+    transition-duration: 0.08s;
+
+    &::after {
+      opacity: 0.8;
+      transform: none;
+      transition: none;
+    }
   }
 }
