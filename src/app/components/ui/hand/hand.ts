@@ -7,7 +7,7 @@ import { Prize } from '../../../models/prize';
   selector: 'app-hand',
   imports: [],
   templateUrl: './hand.html',
-  styleUrl: './hand.scss',
+  styleUrls: ['./hand.scss', './hand-show.scss'],
 })
 export class Hand {
   readonly prizes = input.required<Prize[]>();
