@@ -1,0 +1,148 @@
+/* Зворот квитка з описом і загнуті кутики. */
+.back {
+  --fold: 42px;
+  --cut: linear-gradient(225deg, #0000 calc(var(--fold) * 0.7), #000 calc(var(--fold) * 0.71));
+  --frame: color-mix(in srgb, currentColor 40%, transparent);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--stub) minmax(0, 1fr);
+  background: var(--ticket-bg);
+  mask:
+    radial-gradient(circle 6px at 0 10px, #0000 92%, #000) 0 0 / 100% 20px,
+    radial-gradient(circle 6px at 100% 10px, #0000 92%, #000) 0 0 / 100% 20px,
+    radial-gradient(circle 17px at var(--stub) 0, #0000 96%, #000),
+    radial-gradient(circle 17px at var(--stub) 100%, #0000 96%, #000),
+    var(--cut);
+  mask-composite: intersect;
+  transform-origin: 0 0;
+}
+
+/* Промені від зірки, як друкований візерунок. */
+.rays {
+  --ray: color-mix(in srgb, currentColor 10%, transparent);
+  display: grid;
+  place-items: center;
+  border-right: 3px dashed var(--frame);
+  background: repeating-conic-gradient(var(--ray) 0 4deg, #0000 4.4deg 11.6deg, var(--ray) 12deg);
+
+  img {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 24px 22px 20px;
+  padding: 18px 26px;
+  border: 1px solid var(--frame);
+  border-radius: 4px;
+  outline: 1px solid var(--frame);
+  outline-offset: -6px;
+
+  h4 {
+    margin: 0;
+    color: var(--ticket-accent);
+    font: italic 800 clamp(22px, 2.4vw, 32px) / 1.1 var(--disp);
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}
+
+/* Загнутий кутик: клік по ньому перевертає квиток. Сам папір під ним зрізаний. */
+.corner {
+  --paper: color-mix(in srgb, var(--ticket-bg) 76%, var(--ticket-color));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fold);
+  height: var(--fold);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+  filter: drop-shadow(-2px -2px 3px #0006);
+  transform: rotate(180deg);
+  transition:
+    width var(--tear),
+    height var(--tear);
+
+  /* Відгорнутий папір: біля згину світліший, до кінчика темніший. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 5px 0 0;
+    background: linear-gradient(135deg, #0003, #0000 28%, #ffffff40 42%, #0002 50%), var(--paper);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  &:focus-visible {
+    --paper: var(--gold);
+    outline: 0;
+  }
+}
+
+.back .corner {
+  transition: none;
+  right: 0;
+  left: auto;
+  transform: scaleY(-1);
+}
+
+/* Планшет: на звороті весь квиток під текст. */
+@media (max-width: 1099px) {
+  .back {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rays {
+    display: none;
+  }
+
+  .about {
+    gap: 10px;
+    padding: 12px 20px;
+  }
+}
+
+/* Телефон: корінець знизу, як і спереду. */
+@media (max-width: 759px) {
+  .back {
+    grid-template-rows: minmax(0, 1fr) var(--stub);
+    mask:
+      radial-gradient(circle 6px at 10px 0, #0000 92%, #000) 0 0 / 20px 100%,
+      radial-gradient(circle 6px at 10px 100%, #0000 92%, #000) 0 0 / 20px 100%,
+      radial-gradient(circle 15px at 0 calc(100% - var(--stub)), #0000 96%, #000),
+      radial-gradient(circle 15px at 100% calc(100% - var(--stub)), #0000 96%, #000),
+      var(--cut);
+    mask-composite: intersect;
+  }
+
+  .rays {
+    display: grid;
+    order: 1;
+    border-top: 3px dashed var(--frame);
+    border-right: 0;
+
+    img {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  .about {
+    margin: 20px 18px 18px;
+  }
+}

@@ -6,9 +6,13 @@
 
 article {
   position: relative;
+  color: var(--ticket-color);
+}
+
+.front {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--stub);
-  color: var(--ticket-color);
 
   /* Пунктир лежить рівно на лінії відриву. */
   &::after {
@@ -79,12 +83,12 @@ p {
     --stub: 96px;
   }
 
-  article {
+  .front {
     grid-template-rows: 1fr var(--stub);
     grid-template-columns: minmax(0, 1fr);
   }
 
-  article::after {
+  .front::after {
     inset: auto 15px calc(var(--stub) - 1.5px);
     border-top: 3px dashed color-mix(in srgb, currentColor 45%, transparent);
     border-left: 0;

@@ -8,6 +8,9 @@ const EDGE_STEPS = 10;
 const TEETH = 36;
 const TOOTH = 6;
 
+/** Розмір загнутого кутика на основній частині, px. Під час надриву він відгинається більше. */
+export const FOLD = { whole: 34, torn: 48 };
+
 /** Довжина у відсотках і пікселях. */
 type Length = readonly [percent: number, px: number];
 
@@ -20,6 +23,8 @@ interface Part {
   dip: number;
   /** Зубчики корінця зсунуті, щоб входити між зубчиками основної частини. */
   shifted: boolean;
+  /** Чи загнутий зовнішній кутик угорі. */
+  folded: boolean;
   /** Точка на сторінці за відстанню вздовж лінії відриву і вбік від неї. */
   place: (along: Length, across: Length) => readonly [x: Length, y: Length];
 }
@@ -38,11 +43,16 @@ function outline(part: Part, lift: 0 | 1): string {
   const add = (along: Length, across: Length) =>
     points.push(part.place(along, across).map(css).join(' '));
 
+  const fold = part.folded ? (lift ? FOLD.torn : FOLD.whole) : 0;
   add([100, 0], [100, 0]);
+  add([0, fold], [100, 0]);
 
   for (let i = 0; i <= EDGE_STEPS; i++) {
     const distance = 1 - i / EDGE_STEPS;
-    add([0, dip * fade(distance, 0.8)], [distance * 100, (notch + bend) * (1 - distance)]);
+    add(
+      [0, dip * fade(distance, 0.8)],
+      [distance * 100, (notch + bend) * (1 - distance) - fold * distance],
+    );
   }
 
   for (let i = 1; i < NOTCH_STEPS; i++) {
@@ -94,6 +104,7 @@ export const WIDE = {
     bend: 20,
     dip: 14,
     shifted: false,
+    folded: true,
     place: (along, across) => [fromEnd(across), along],
   }),
   stub: both({
@@ -101,6 +112,7 @@ export const WIDE = {
     bend: 26,
     dip: 16,
     shifted: true,
+    folded: false,
     place: (along, across) => [across, along],
   }),
   photo: { whole: photo(0), torn: photo(1) },
@@ -113,6 +125,7 @@ export const NARROW = {
     bend: 9,
     dip: 8,
     shifted: false,
+    folded: true,
     place: (along, across) => [along, fromEnd(across)],
   }),
   stub: both({
@@ -120,6 +133,7 @@ export const NARROW = {
     bend: 18,
     dip: 12,
     shifted: true,
+    folded: false,
     place: (along, across) => [along, across],
   }),
 };

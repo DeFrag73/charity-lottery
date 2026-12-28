@@ -21,7 +21,12 @@
     opacity: 1;
   }
 
-  article::after {
+  .body .corner {
+    width: var(--fold-torn);
+    height: var(--fold-torn);
+  }
+
+  .front::after {
     clip-path: inset(calc(100% - 105px) 0 0);
   }
 
@@ -40,7 +45,7 @@
       clip-path: none;
     }
 
-    article::after {
+    .front::after {
       clip-path: inset(0 0 0 calc(100% - 120px));
     }
   }
@@ -55,14 +60,14 @@
   transform-origin: 0 calc(100% - 17px);
 }
 
-article::after {
+.front::after {
   clip-path: inset(0);
 }
 
 .body,
 .stub,
 .pic,
-article::after {
+.front::after {
   transition:
     clip-path var(--tear),
     transform var(--tear);
@@ -88,13 +93,13 @@ article::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :host(.is-torn) {
+  :host(.is-torn:not(.is-turned)) {
     @include torn;
   }
 
   /* На телефонах наведення «залипає» після дотику, тому там рве лише зірка. */
   @media (hover: hover) {
-    :host(:hover) {
+    :host(:hover:not(.is-turned)) {
       @include torn;
     }
   }

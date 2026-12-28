@@ -1,0 +1,55 @@
+/* Перевертання квитка. Лінію згину щокадру рахує ticket-turn.ts. */
+.turnable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+}
+
+.flipped:not(.turning) .front,
+article:not(.flipped, .turning) .flap {
+  visibility: hidden;
+}
+
+/* Спільна тінь квитка щокадру гальмує, тому в русі кожен бік має свою, легшу. */
+:host(.is-turning) {
+  filter: none;
+}
+
+.turning {
+  .front::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    z-index: -1;
+    box-shadow: 0 14px 28px 8px #3a1a1066;
+  }
+
+  .flap {
+    filter: drop-shadow(0 10px 12px #3a1a1077);
+  }
+
+  .front .corner {
+    opacity: 0;
+  }
+}
+
+/* Заокруглення паперу біля лінії згину: тінь, відблиск, тінь. */
+.shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 1100px;
+  background: linear-gradient(90deg, #0008, #0002 12%, #ffffff4d 30%, #fff0 55%, #0003 75%, #0000);
+  transform-origin: 0 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  .turning & {
+    visibility: visible;
+  }
+}
