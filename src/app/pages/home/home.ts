@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { Footer } from '../../components/sections/footer/footer';
 import { Hero } from '../../components/sections/hero/hero';
@@ -12,4 +12,7 @@ import { Story } from '../../components/sections/story/story';
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home {}
+export class Home {
+  /** Номер квитка, який надриває зірка. */
+  protected readonly tornTicket = signal<number | null>(null);
+}

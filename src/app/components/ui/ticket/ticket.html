@@ -1,19 +1,56 @@
-<article class="ticket-shape">
-  <div class="body">
-    <div class="pic"><img [src]="prize().image" alt="" /></div>
-    <h3>{{ prize().name }}</h3>
-    @if (prize().note; as note) {
-      <p>{{ note }}</p>
-    }
+<article
+  #ticket
+  [class.turnable]="prize().description"
+  [class.turning]="turning()"
+  [class.flipped]="flipped()"
+  (click)="flip(!flipped())"
+>
+  <div #front class="front" [inert]="flipped()">
+    <div class="body">
+      <div class="pic"><img [src]="prize().image" alt="" /></div>
+      <h3>{{ prize().name }}</h3>
+      @if (prize().note; as note) {
+        <p>{{ note }}</p>
+      }
+      @if (prize().description) {
+        <button
+          #openButton
+          class="corner"
+          type="button"
+          title="Про приз"
+          [attr.aria-label]="'Про приз: ' + prize().name"
+        ></button>
+      }
+    </div>
+    <div class="stub">
+      <img src="images/decor/star.svg" alt="" />
+      @if (prize().place; as place) {
+        <span class="place"
+          ><b>{{ place }}</b> місце</span
+        >
+      } @else {
+        <span>Додатковий приз</span>
+      }
+    </div>
   </div>
-  <div class="stub">
-    <img src="images/decor/star.svg" alt="" />
-    @if (prize().place; as place) {
-      <span class="place"
-        ><b>{{ place }}</b> місце</span
-      >
-    } @else {
-      <span>Додатковий приз</span>
-    }
-  </div>
+
+  @if (prize().description; as description) {
+    <div class="flap">
+      <div #back class="back" [inert]="!flipped()">
+        <div class="rays"><img src="images/decor/star.svg" alt="" /></div>
+        <div class="about">
+          <h4>{{ prize().name }}</h4>
+          <p>{{ description }}</p>
+        </div>
+        <button
+          #closeButton
+          class="corner"
+          type="button"
+          title="Перевернути назад"
+          aria-label="Перевернути квиток назад"
+        ></button>
+        <div #shade class="shade"></div>
+      </div>
+    </div>
+  }
 </article>

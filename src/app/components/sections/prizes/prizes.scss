@@ -26,6 +26,7 @@
   --ticket-color: var(--white);
   --ticket-accent: #e3b565;
   --ticket-pic: var(--green);
+  --ticket-shade: 0.14;
   --tilt: -2.4deg;
   width: min(660px, 56%);
   rotate: var(--tilt);
@@ -49,6 +50,7 @@
     --ticket-color: var(--ink);
     --ticket-accent: var(--red);
     --ticket-pic: var(--gold);
+    --ticket-shade: 0.06;
     --tilt: -1.6deg;
   }
 

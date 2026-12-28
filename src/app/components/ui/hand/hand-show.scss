@@ -1,0 +1,137 @@
+/* Призи по черзі привертають увагу, як у розіграші: від 4 місця до 1, потім додатковий. */
+.card,
+.extra {
+  --step: 1.5s;
+  --show: calc(var(--step) * 5) calc(var(--turn) * var(--step)) infinite;
+  position: relative;
+  animation: card var(--show);
+
+  /* Золоте світіння і відблиск. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, #fff0 40%, #ffffff66 50%, #fff0 60%) 150% 0 / 250% 100%
+      no-repeat;
+    box-shadow:
+      0 0 0 calc(var(--w) * 0.003) var(--gold),
+      0 calc(var(--w) * 0.006) calc(var(--w) * 0.024) #c6953fcc;
+    opacity: 0;
+    pointer-events: none;
+    animation: glow var(--show);
+  }
+
+  img {
+    animation: prize var(--show);
+  }
+}
+
+.card:nth-of-type(4) {
+  --turn: 0;
+}
+
+.card:nth-of-type(3) {
+  --turn: 1;
+}
+
+.card:nth-of-type(2) {
+  --turn: 2;
+}
+
+.card:nth-of-type(1) {
+  --turn: 3;
+}
+
+.extra {
+  --turn: 4;
+
+  img {
+    animation-name: shake;
+  }
+}
+
+/* Кожен приз активний п’яту частину кола. */
+@keyframes card {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+
+  5%,
+  15% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  0%,
+  20%,
+  100% {
+    background-position: 150% 0;
+    opacity: 0;
+  }
+
+  5% {
+    background-position: 150% 0;
+    opacity: 1;
+  }
+
+  15% {
+    background-position: -50% 0;
+    opacity: 1;
+  }
+}
+
+@keyframes prize {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+
+  5% {
+    transform: translateY(-9%) scale(1.24) rotate(-7deg);
+  }
+
+  8% {
+    transform: scale(1.14) rotate(5deg);
+  }
+
+  11% {
+    transform: translateY(-4%) scale(1.2) rotate(-3deg);
+  }
+
+  15% {
+    transform: scale(1.16);
+  }
+}
+
+/* Коробка трясеться, ніби хтось намагається вгадати, що всередині. */
+@keyframes shake {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+
+  4% {
+    transform: scale(1.22);
+  }
+
+  6%,
+  10%,
+  14% {
+    transform: scale(1.22) rotate(-9deg);
+  }
+
+  8%,
+  12% {
+    transform: scale(1.22) rotate(9deg);
+  }
+
+  16% {
+    transform: scale(1.18);
+  }
+}

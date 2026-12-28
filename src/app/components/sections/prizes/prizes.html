@@ -8,7 +8,7 @@
       </p>
     </div>
     @for (prize of prizes; track prize.place) {
-      <app-ticket class="stop" data-line="stop" [prize]="prize" />
+      <app-ticket class="stop" data-line="stop" [prize]="prize" [torn]="tornTicket() === $index" />
     }
   </div>
 </section>
@@ -18,7 +18,12 @@
   <div class="torn b"></div>
   <div class="in">
     <h2 data-line="extra">Додатковий приз чекає в кінці дороги</h2>
-    <app-ticket class="stop" data-line="stop" [prize]="extraPrize" />
+    <app-ticket
+      class="stop"
+      data-line="stop"
+      [prize]="extraPrize"
+      [torn]="tornTicket() === prizes.length"
+    />
   </div>
 </section>
 
