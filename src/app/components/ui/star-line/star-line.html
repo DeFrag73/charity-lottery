@@ -1,0 +1,17 @@
+<svg class="line" aria-hidden="true">
+  @for (letter of letters(); track $index) {
+    @if (letter.char !== ' ') {
+      <text
+        dy=".36em"
+        [class.on]="$index < lit()"
+        [attr.transform]="letter.transform"
+        [attr.fill]="letter.color"
+      >
+        {{ letter.char }}
+      </text>
+    }
+  }
+</svg>
+<div class="star" aria-hidden="true" [style.transform]="starTransform()">
+  <img src="images/decor/star.svg" alt="" />
+</div>

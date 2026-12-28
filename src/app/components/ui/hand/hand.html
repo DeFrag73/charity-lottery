@@ -1,0 +1,27 @@
+<div class="lot">
+  <b>Лотерейний<br />квиток</b>
+  <span>Отримай можливість<br />виграти особливий приз</span>
+</div>
+<img class="phone" src="images/decor/hand.webp" alt="" />
+<div class="screen">
+  <strong>Призи лотереї</strong>
+  @for (prize of prizes(); track prize.place) {
+    <div class="card">
+      <div>
+        <i>{{ prize.place }} місце</i>
+        <b>{{ prize.name }}</b>
+        @if (prize.note; as note) {
+          <small>{{ note }}</small>
+        }
+      </div>
+      <img [src]="prize.image" alt="" />
+    </div>
+  }
+  <div class="extra">
+    <div>
+      <b>Додатковий приз</b>
+      <small>Тому, хто купить найбільшу кількість квитків</small>
+    </div>
+    <img [src]="extraImage" alt="" />
+  </div>
+</div>

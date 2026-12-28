@@ -1,0 +1,52 @@
+/* Червоний корінець квитка із сумою і кнопкою. */
+.pay-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 26px 20px;
+  border-left: 3px dashed #f9f7f573;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 600;
+  text-align: center;
+
+  img {
+    width: 62px;
+    height: 62px;
+  }
+
+  span,
+  b {
+    display: block;
+  }
+
+  b {
+    margin-top: 6px;
+    color: #e3b565;
+    font: 800 42px/1 var(--disp);
+    font-variant-numeric: lining-nums;
+  }
+
+  .btn {
+    width: 100%;
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+  }
+}
+
+@media (max-width: 759px) {
+  .pay-stub {
+    gap: 14px;
+    border-top: 3px dashed #f9f7f573;
+    border-left: 0;
+
+    img {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<div class="page">
+  <main class="in">
+    <a class="back" routerLink="/">На головну</a>
+    <h1>Вхід для адміна</h1>
+
+    <form [formRoot]="loginForm">
+      @let password = loginForm.password();
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="password-error"
+          [attr.aria-invalid]="password.touched() && password.invalid()"
+          [formField]="loginForm.password"
+        />
+        <span class="error" id="password-error" role="alert">
+          @if (password.touched() && password.invalid()) {
+            {{ password.errors()[0]?.message }}
+          } @else {
+            {{ error() }}
+          }
+        </span>
+      </div>
+      <button class="btn" type="submit" [disabled]="loginForm().submitting()">
+        {{ loginForm().submitting() ? 'Зачекай…' : 'Увійти' }}
+      </button>
+    </form>
+  </main>
+</div>

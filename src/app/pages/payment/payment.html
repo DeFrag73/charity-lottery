@@ -1,0 +1,73 @@
+<div class="page">
+  <main class="in">
+    <a class="back" routerLink="/">На головну</a>
+
+    @if (order.isLoading()) {
+      <h1>Оплата</h1>
+      <p class="lead" role="status">Завантажуємо замовлення…</p>
+    } @else if (order.error()) {
+      <h1>Оплата</h1>
+      <p class="lead" role="alert">
+        Не вдалося завантажити замовлення. Перевір інтернет і спробуй ще раз.
+      </p>
+      <button class="btn" type="button" (click)="order.reload()">Спробувати ще раз</button>
+    } @else if (order.value(); as current) {
+      <h1>Оплата</h1>
+      <p class="lead">Замовлення створено. Лишилося оплатити його на банку monobank.</p>
+
+      <div class="ticket-shape">
+        <div class="body">
+          <h2>Номер замовлення</h2>
+          <div class="number">
+            <b>{{ current.id }}</b>
+            <button class="btn ln" type="button" (click)="copyNumber()">Скопіювати</button>
+          </div>
+          <p class="copy" role="status">
+            @switch (copyState()) {
+              @case ('done') {
+                Номер скопійовано
+              }
+              @case ('failed') {
+                Не вдалося скопіювати, перепиши номер вручну
+              }
+            }
+          </p>
+
+          <ol>
+            <li>Відкрий банку й перекажи {{ amount() }} грн.</li>
+            <li>Впиши номер замовлення в коментар до платежу, щоб ми знайшли твою оплату.</li>
+            <li>Коли ми підтвердимо оплату, номери квитків прийдуть тобі на пошту.</li>
+          </ol>
+
+          <p class="note">
+            Квитки рахуємо від суми, яка прийшла: кожні {{ price }} грн це один квиток, а залишок
+            піде як донат.
+          </p>
+        </div>
+
+        <div class="pay-stub">
+          <img src="images/decor/star.svg" alt="" />
+          <div>
+            <span>До сплати</span>
+            <b>{{ amount() }} грн</b>
+          </div>
+          <a class="btn au" target="_blank" rel="noopener" [href]="current.paymentUrl">
+            Відкрити банку
+          </a>
+        </div>
+      </div>
+
+      <section class="status" aria-labelledby="status-title">
+        <h2 id="status-title">Що після оплати</h2>
+        <p>
+          Після оплати твоя заявка <strong>очікує перевірки</strong>. Ми звіряємо оплати вручну,
+          тому лист може прийти не одразу.
+        </p>
+      </section>
+    } @else {
+      <h1>Замовлення не знайдено</h1>
+      <p class="lead">Перевір посилання або створи нове замовлення.</p>
+      <a class="btn" routerLink="/buy">Купити квиток</a>
+    }
+  </main>
+</div>
