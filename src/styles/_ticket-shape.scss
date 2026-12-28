@@ -1,0 +1,28 @@
+/* Форма квитка з вирізами. Розмір корінця задає --stub. */
+.ticket-shape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+  mask:
+    radial-gradient(circle 17px at calc(100% - var(--stub)) 0, #0000 96%, #000),
+    radial-gradient(circle 17px at calc(100% - var(--stub)) 100%, #0000 96%, #000),
+    radial-gradient(circle 6px at 0 10px, #0000 92%, #000) 0 0 / 100% 20px,
+    radial-gradient(circle 6px at 100% 10px, #0000 92%, #000) 0 0 / 100% 20px;
+  mask-composite: intersect;
+}
+
+@media (max-width: 759px) {
+  .ticket-shape {
+    grid-template-rows: 1fr var(--stub);
+    grid-template-columns: minmax(0, 1fr);
+    mask-image:
+      radial-gradient(circle 15px at 0 calc(100% - var(--stub)), #0000 96%, #000),
+      radial-gradient(circle 15px at 100% calc(100% - var(--stub)), #0000 96%, #000),
+      radial-gradient(circle 6px at 10px 0, #0000 92%, #000),
+      radial-gradient(circle 6px at 10px 100%, #0000 92%, #000);
+    mask-size:
+      auto,
+      auto,
+      20px 100%,
+      20px 100%;
+  }
+}

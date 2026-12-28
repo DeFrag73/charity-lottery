@@ -1,0 +1,114 @@
+<div class="page">
+  <main class="in">
+    <a class="back" routerLink="/">На головну</a>
+    <h1>Купити квиток</h1>
+    <p class="lead">Один квиток коштує {{ price }} грн. Номери квитків прийдуть тобі на пошту.</p>
+
+    <form class="ticket-shape" [formRoot]="buyForm">
+      <div class="body">
+        @let name = buyForm.name();
+        <div class="field">
+          <label for="name">Ім’я</label>
+          <input
+            id="name"
+            type="text"
+            autocomplete="name"
+            aria-describedby="name-error"
+            [attr.aria-invalid]="name.touched() && name.invalid()"
+            [formField]="buyForm.name"
+          />
+          <span class="error" id="name-error">
+            @if (name.touched()) {
+              {{ name.errors()[0]?.message }}
+            }
+          </span>
+        </div>
+
+        @let phone = buyForm.phone();
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input
+            id="phone"
+            type="tel"
+            autocomplete="tel"
+            aria-describedby="phone-error"
+            [attr.aria-invalid]="phone.touched() && phone.invalid()"
+            [formField]="buyForm.phone"
+          />
+          <span class="error" id="phone-error">
+            @if (phone.touched()) {
+              {{ phone.errors()[0]?.message }}
+            }
+          </span>
+        </div>
+
+        @let email = buyForm.email();
+        <div class="field">
+          <label for="email">Пошта</label>
+          <input
+            id="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="email-error"
+            [attr.aria-invalid]="email.touched() && email.invalid()"
+            [formField]="buyForm.email"
+          />
+          <span class="error" id="email-error">
+            @if (email.touched()) {
+              {{ email.errors()[0]?.message }}
+            }
+          </span>
+        </div>
+
+        @let quantity = buyForm.quantity();
+        <div class="field">
+          <label for="quantity">Кількість квитків</label>
+          <div class="quantity">
+            <button
+              type="button"
+              aria-label="Менше на один"
+              [disabled]="(quantity.value() ?? 0) <= 1"
+              (click)="changeQuantity(-1)"
+            >
+              −
+            </button>
+            <input
+              id="quantity"
+              type="number"
+              inputmode="numeric"
+              aria-describedby="quantity-error"
+              [attr.aria-invalid]="quantity.invalid()"
+              [formField]="buyForm.quantity"
+            />
+            <button
+              type="button"
+              aria-label="Більше на один"
+              [disabled]="(quantity.value() ?? 0) >= maxTickets"
+              (click)="changeQuantity(1)"
+            >
+              +
+            </button>
+          </div>
+          <span class="error" id="quantity-error">{{ quantity.errors()[0]?.message }}</span>
+        </div>
+
+        <div role="alert">
+          @if (failed()) {
+            <p class="failed">Не вдалося створити замовлення. Перевір інтернет і спробуй ще раз.</p>
+          }
+        </div>
+      </div>
+
+      <div class="pay-stub">
+        <img src="images/decor/star.svg" alt="" />
+        <div aria-live="polite">
+          <span>{{ count() }} {{ countWord() }}</span>
+          <b>{{ amount() }} грн</b>
+        </div>
+        <button class="btn au" type="submit" [disabled]="buyForm().submitting()">
+          {{ buyForm().submitting() ? 'Зачекай…' : 'До оплати' }}
+        </button>
+      </div>
+    </form>
+  </main>
+</div>

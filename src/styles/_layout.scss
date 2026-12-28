@@ -1,0 +1,13 @@
+.in {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: var(--g);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

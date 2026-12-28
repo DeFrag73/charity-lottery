@@ -1,0 +1,36 @@
+<h1>Заявки</h1>
+
+@if (orders.error()) {
+  <p class="lead" role="alert">Не вдалося завантажити заявки. Перевір інтернет.</p>
+  <button class="btn" type="button" (click)="orders.reload()">Спробувати ще раз</button>
+} @else if (!orders.hasValue()) {
+  <p class="lead" role="status">Завантажуємо заявки…</p>
+} @else {
+  <div class="row filters">
+    <button
+      class="btn"
+      type="button"
+      [class.ln]="status() !== 'pending'"
+      [attr.aria-pressed]="status() === 'pending'"
+      (click)="status.set('pending')"
+    >
+      Очікують ({{ pending().length }})
+    </button>
+    <button
+      class="btn"
+      type="button"
+      [class.ln]="status() !== 'confirmed'"
+      [attr.aria-pressed]="status() === 'confirmed'"
+      (click)="status.set('confirmed')"
+    >
+      Підтверджені ({{ confirmed().length }})
+    </button>
+  </div>
+  <p class="message" role="status">{{ message() }}</p>
+
+  @for (order of visible(); track order.id) {
+    <app-order-card [order]="order" (confirmed)="onConfirmed($event)" />
+  } @empty {
+    <p>Тут поки порожньо.</p>
+  }
+}

@@ -1,0 +1,19 @@
+<article class="ticket-shape">
+  <div class="body">
+    <div class="pic"><img [src]="prize().image" alt="" /></div>
+    <h3>{{ prize().name }}</h3>
+    @if (prize().note; as note) {
+      <p>{{ note }}</p>
+    }
+  </div>
+  <div class="stub">
+    <img src="images/decor/star.svg" alt="" />
+    @if (prize().place; as place) {
+      <span class="place"
+        ><b>{{ place }}</b> місце</span
+      >
+    } @else {
+      <span>Додатковий приз</span>
+    }
+  </div>
+</article>

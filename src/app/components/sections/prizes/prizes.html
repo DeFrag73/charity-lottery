@@ -1,0 +1,38 @@
+<section id="pryzy" data-ink="#78142C">
+  <div class="in">
+    <div class="intro" data-line="intro">
+      <h2>П’ять призів на шляху</h2>
+      <p>
+        Чотири призи розіграємо серед оплачених квитків, від 4&nbsp;місця до&nbsp;1. П’ятий отримає
+        той, хто купить найбільше квитків.
+      </p>
+    </div>
+    @for (prize of prizes; track prize.place) {
+      <app-ticket class="stop" data-line="stop" [prize]="prize" />
+    }
+  </div>
+</section>
+
+<section id="extra" data-ink="#78142C">
+  <div class="torn t"></div>
+  <div class="torn b"></div>
+  <div class="in">
+    <h2 data-line="extra">Додатковий приз чекає в кінці дороги</h2>
+    <app-ticket class="stop" data-line="stop" [prize]="extraPrize" />
+  </div>
+</section>
+
+<section id="final" data-ink="#78142C">
+  <div class="stripe" data-ink="#E3B565"></div>
+  <div class="in">
+    <div class="cta" data-line="cta">
+      <h2>Візьми свій квиток</h2>
+      <p>
+        Один квиток коштує 100 грн. Коли ми підтвердимо оплату, номери квитків прийдуть тобі на
+        пошту.
+      </p>
+      <a class="btn au" routerLink="/buy">Купити квиток</a>
+    </div>
+    <app-hand class="hand" data-line="hand" aria-hidden="true" [prizes]="prizes" />
+  </div>
+</section>

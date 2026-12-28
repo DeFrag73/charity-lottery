@@ -1,0 +1,53 @@
+@let item = order();
+<article>
+  <div>
+    <h2>№ {{ item.id }}</h2>
+    <p class="name">{{ item.name }}</p>
+    <p>{{ item.phone }}</p>
+    <p>{{ item.email }}</p>
+    <p class="wants">
+      Замовлено: {{ item.quantity }} {{ word(item.quantity) }}, {{ money(item.amount) }} грн
+    </p>
+  </div>
+
+  @if (item.status === 'pending') {
+    <form [formRoot]="paidForm">
+      @let paid = paidForm.paid();
+      <div class="field">
+        <label [attr.for]="'paid-' + item.id">Прийшло за випискою, грн</label>
+        <input
+          type="number"
+          inputmode="decimal"
+          step="any"
+          [id]="'paid-' + item.id"
+          [attr.aria-describedby]="'paid-info-' + item.id"
+          [attr.aria-invalid]="paid.invalid()"
+          [formField]="paidForm.paid"
+        />
+        <span class="error" [id]="'paid-info-' + item.id">
+          @if (paid.invalid()) {
+            {{ paid.errors()[0]?.message }}
+          } @else {
+            Вийде: {{ preview() }}
+          }
+        </span>
+      </div>
+      <button class="btn" type="submit" [disabled]="paidForm().submitting()">
+        {{ paidForm().submitting() ? 'Зачекай…' : 'Підтвердити' }}
+      </button>
+      <p class="failed" role="alert">
+        @if (failed()) {
+          Не вдалося підтвердити, спробуй ще раз
+        }
+      </p>
+    </form>
+  } @else {
+    <div class="result">
+      <p>Прийшло: {{ money(item.paidAmount) }} грн</p>
+      <p>
+        <b>{{ item.tickets.length }} {{ word(item.tickets.length) }}</b>
+      </p>
+      <p>{{ tickets() }}</p>
+    </div>
+  }
+</article>

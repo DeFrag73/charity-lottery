@@ -1,0 +1,96 @@
+<h1>Розіграш</h1>
+
+@if (state.error()) {
+  <p class="lead" role="alert">Не вдалося завантажити розіграш. Перевір інтернет.</p>
+  <button class="btn" type="button" (click)="state.reload()">Спробувати ще раз</button>
+} @else if (!state.hasValue()) {
+  <p class="lead" role="status">Завантажуємо…</p>
+} @else {
+  @let data = state.value();
+  <p class="lead">
+    У розіграші {{ data.ticketCount }} {{ word(data.ticketCount) }}, тільки оплачені.
+  </p>
+
+  <ol>
+    @for (row of rows(); track row.prize.place) {
+      <li [class.now]="row.prize === next()">
+        <b class="place">{{ row.prize.place }}</b>
+        <span>{{ row.prize.name }}</span>
+        @if (row.winner; as won) {
+          <span class="won"
+            ><b>{{ won.ticket }}</b> {{ won.name }}</span
+          >
+        } @else {
+          <span class="won">Ще не розіграно</span>
+        }
+      </li>
+    }
+  </ol>
+
+  @if (next(); as prize) {
+    <button
+      class="btn"
+      type="button"
+      [disabled]="busy() || state.isLoading() || !data.ticketCount"
+      (click)="draw(prize)"
+    >
+      Розіграти {{ prize.place }} місце
+    </button>
+  } @else {
+    <p class="all">Усі місця розіграно.</p>
+  }
+  <p class="failed" role="alert">
+    @if (failed()) {
+      Не вдалося провести розіграш. Перевір інтернет і спробуй ще раз.
+    }
+  </p>
+
+  <section aria-labelledby="top-title">
+    <h2 id="top-title">Додатковий приз</h2>
+    <p>За найбільшу кількість квитків, рахуємо за номером телефону.</p>
+    @for (buyer of data.topBuyers; track buyer.phoneEnd) {
+      <p class="buyer">
+        <b>{{ buyer.name }}</b>, телефон …{{ buyer.phoneEnd }}: {{ buyer.count }}
+        {{ word(buyer.count) }}
+      </p>
+    } @empty {
+      <p class="buyer">Оплачених квитків поки нема.</p>
+    }
+    @if (data.topBuyers.length > 1) {
+      <p>Кількість однакова, вирішіть, кому дістанеться приз.</p>
+    }
+  </section>
+}
+
+<dialog #dialog aria-labelledby="draw-title" (cancel)="busy() && $event.preventDefault()">
+  @if (winner()) {
+    @for (star of burst; track $index) {
+      <img
+        class="burst"
+        src="images/decor/star.svg"
+        alt=""
+        [style.--size]="star.size"
+        [style.--x]="star.x"
+        [style.--y]="star.y"
+        [style.animation-delay]="star.delay"
+      />
+    }
+  }
+  <div class="draw">
+    <img class="star" src="images/decor/star.svg" alt="" [class.spin]="!winner()" />
+    <h2 id="draw-title">{{ current()?.place }} місце: {{ current()?.name }}</h2>
+    <div class="number" aria-hidden="true">{{ number() }}</div>
+    <p class="say" role="status">
+      @if (winner(); as won) {
+        Вітаємо! Квиток {{ won.ticket }}, {{ won.name }}
+      } @else {
+        Обираємо номер
+      }
+    </p>
+    <div class="actions">
+      @if (winner()) {
+        <button #done class="btn au" type="button" (click)="dialog.close()">Готово</button>
+      }
+    </div>
+  </div>
+</dialog>

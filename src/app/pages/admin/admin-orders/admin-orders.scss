@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.filters {
+  margin-top: 24px;
+}
+
+.ln {
+  color: var(--red);
+}
+
+.message {
+  min-height: 27px;
+  margin: 12px 0;
+  color: var(--red);
+  font-weight: 700;
+}
+
+app-order-card + app-order-card {
+  margin-top: 16px;
+}

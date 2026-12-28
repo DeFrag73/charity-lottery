@@ -1,0 +1,33 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--red);
+  color: var(--white);
+  font:
+    700 16px/1.2 Montserrat,
+    Arial,
+    sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+
+  &.au {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  &.ln {
+    background: none;
+    color: inherit;
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+}
