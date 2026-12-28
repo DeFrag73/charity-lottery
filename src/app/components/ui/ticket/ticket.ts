@@ -9,6 +9,7 @@ import { NARROW, WIDE } from './ticket-cut';
   templateUrl: './ticket.html',
   styleUrls: ['./ticket.scss', './ticket-paper.scss', './ticket-tear.scss'],
   host: {
+    '[class.is-torn]': 'torn()',
     '[style.--wide-body]': 'wide.body.whole',
     '[style.--wide-body-torn]': 'wide.body.torn',
     '[style.--wide-stub]': 'wide.stub.whole',
@@ -23,6 +24,8 @@ import { NARROW, WIDE } from './ticket-cut';
 })
 export class Ticket {
   readonly prize = input.required<Prize>();
+  /** Надірвати квиток без наведення мишки. */
+  readonly torn = input(false);
 
   protected readonly wide = WIDE;
   protected readonly narrow = NARROW;

@@ -1,7 +1,7 @@
 <main id="top" #main>
-  <app-star-line [root]="main" />
+  <app-star-line [root]="main" (passing)="tornTicket.set($event)" />
   <app-hero />
   <app-story />
-  <app-prizes />
+  <app-prizes [tornTicket]="tornTicket()" />
 </main>
 <app-footer />

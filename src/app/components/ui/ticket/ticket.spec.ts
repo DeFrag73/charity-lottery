@@ -19,4 +19,13 @@ describe('Ticket', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should tear only when asked', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.classList).not.toContain('is-torn');
+
+    fixture.componentRef.setInput('torn', true);
+    await fixture.whenStable();
+    expect(host.classList).toContain('is-torn');
+  });
 });

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, inject, input, output, signal } from '@angular/core';
 
 type Point = [x: number, y: number];
 
@@ -37,6 +37,9 @@ export class StarLine implements AfterViewInit {
   /** Елемент, всередині якого лінія шукає опорні блоки (data-line) і кольори (data-ink). */
   readonly root = input.required<HTMLElement>();
 
+  /** Номер квитка, повз який зараз летить зірка, або null. */
+  readonly passing = output<number | null>();
+
   protected readonly letters = signal<Letter[]>([]);
   protected readonly lit = signal(0);
   protected readonly starTransform = signal('scale(0)');
@@ -45,6 +48,8 @@ export class StarLine implements AfterViewInit {
   private pathLength = 0;
   private letterGap = 0;
   private letterY: number[] = [];
+  private stops: Box[] = [];
+  private passingStop: number | null = null;
   private startY = 0;
   private endY = 0;
   private heroSize = 0;
@@ -80,6 +85,8 @@ export class StarLine implements AfterViewInit {
     const small = innerWidth < 760;
     const seat = this.boxOf('seat');
     const hand = this.boxOf('hand');
+
+    this.stops = this.boxes('[data-line="stop"]');
     const points = this.roadPoints(small);
 
     this.startY = (seat.top + seat.bottom) / 2;
@@ -126,9 +133,8 @@ export class StarLine implements AfterViewInit {
     const seat = this.boxOf('seat');
     const story = this.boxOf('story');
     const hand = this.boxOf('hand');
-    const stops = this.boxes('[data-line="stop"]');
+    const stops = this.stops;
     const seatY = (seat.top + seat.bottom) / 2;
-    const smooth = innerWidth < 1100;
     const storyX = small ? width - 30 : Math.min(width * 0.76, width / 2 + 400);
 
     const points: Point[] = [
@@ -158,19 +164,9 @@ export class StarLine implements AfterViewInit {
       const to = ticketOnLeft ? width : stop.left;
       const offset = small ? 28 : Math.min((to - from) / 2, 300);
       const x = ticketOnLeft ? Math.min(from + offset, width - 22) : Math.max(to - offset, 22);
-      const bend = (small ? 4 : Math.min((to - from) * 0.2, 90)) * (ticketOnLeft ? 1 : -1);
 
-      // На вузьких екранах одна точка на квиток: лінія плавно ховається під його кути.
-      if (smooth) {
-        points.push([x, (stop.top + stop.bottom) / 2]);
-        return;
-      }
-
-      points.push(
-        [x, stop.top + stop.height * 0.08],
-        [x + bend, stop.top + stop.height * 0.5],
-        [x - (small ? 0 : bend * 0.5), stop.bottom - stop.height * 0.06],
-      );
+      // Одна точка на квиток: зірка огинає його однією плавною дугою.
+      points.push([x, (stop.top + stop.bottom) / 2]);
     });
 
     if (small) {
@@ -266,9 +262,22 @@ export class StarLine implements AfterViewInit {
         : this.tipY + distance * (flyingIn ? 0.045 : 0.13);
 
     this.placeStar(this.tipY);
+    this.updatePassing(this.tipY);
 
     if (this.tipY !== target) {
       this.requestStep();
+    }
+  }
+
+  private updatePassing(tipY: number): void {
+    const index = this.stops.findIndex(
+      ({ top, bottom, height }) => tipY > top + height * 0.15 && tipY < bottom,
+    );
+    const stop = index < 0 ? null : index;
+
+    if (stop !== this.passingStop) {
+      this.passingStop = stop;
+      this.passing.emit(stop);
     }
   }
 
