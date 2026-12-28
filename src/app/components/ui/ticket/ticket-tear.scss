@@ -1,0 +1,92 @@
+/* Надрив при наведенні: частини розходяться, а їхні краї згинаються. */
+.body {
+  transform-origin: 100% calc(100% - 17px);
+}
+
+.stub {
+  transform-origin: 0 calc(100% - 17px);
+}
+
+article::after {
+  clip-path: inset(0);
+}
+
+.body,
+.stub,
+.pic,
+article::after {
+  transition:
+    clip-path var(--tear),
+    transform var(--tear);
+}
+
+.body::after,
+.stub::after {
+  transition: opacity var(--tear);
+}
+
+:host {
+  --tear: 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@media (max-width: 759px) {
+  .body {
+    transform-origin: calc(100% - 15px) 100%;
+  }
+
+  .stub {
+    transform-origin: calc(100% - 15px) 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host(:hover) {
+    /* Папір жорсткий: коротка затримка, різкий надрив, ледь помітна віддача. */
+    --tear: 0.6s linear(0, 0.05 12%, 0.12 22%, 0.62 42%, 0.9 58%, 1.02 74%, 1);
+
+    .body {
+      clip-path: var(--wide-body-torn);
+      transform: rotate(-1deg);
+    }
+
+    .stub {
+      clip-path: var(--wide-stub-torn);
+      transform: rotate(4.5deg);
+    }
+
+    .pic {
+      clip-path: var(--wide-photo-torn);
+    }
+
+    .body::after,
+    .stub::after {
+      opacity: 1;
+    }
+
+    article::after {
+      clip-path: inset(calc(100% - 105px) 0 0);
+    }
+  }
+}
+
+@media (max-width: 759px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host(:hover) {
+    .body {
+      clip-path: var(--narrow-body-torn);
+      transform: rotate(0.5deg);
+    }
+
+    .stub {
+      clip-path: var(--narrow-stub-torn);
+      transform: rotate(-3.5deg);
+    }
+
+    .pic {
+      clip-path: none;
+    }
+
+    article::after {
+      clip-path: inset(0 0 0 calc(100% - 120px));
+    }
+  }
+}

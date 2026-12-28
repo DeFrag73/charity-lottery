@@ -1,0 +1,85 @@
+/* Папір двох частин. Контур біля лінії відриву (вирізи, зубчики) задає ticket-cut.ts. */
+.body,
+.stub {
+  position: relative;
+  isolation: isolate;
+
+  /* Папір заходить за лінію відриву на висоту зубчиків. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    background: var(--ticket-bg);
+  }
+
+  /* Тінь на згині, видно лише під час надриву. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.body {
+  clip-path: var(--wide-body);
+
+  &::before {
+    inset: 0 -6px 0 0;
+    mask: radial-gradient(circle 6px at 0 10px, #0000 92%, #000) 0 0 / 100% 20px;
+  }
+
+  &::after {
+    background: linear-gradient(56deg, #0000 62%, rgb(0 0 0 / var(--ticket-shade)));
+  }
+}
+
+.stub {
+  clip-path: var(--wide-stub);
+
+  &::before {
+    inset: 0 0 0 -6px;
+    mask: radial-gradient(circle 6px at 100% 10px, #0000 92%, #000) 0 0 / 100% 20px;
+  }
+
+  &::after {
+    background: linear-gradient(-34deg, #0000 45%, rgb(0 0 0 / var(--ticket-shade)));
+  }
+}
+
+.pic {
+  clip-path: var(--wide-photo);
+}
+
+@media (max-width: 759px) {
+  .body {
+    clip-path: var(--narrow-body);
+
+    &::before {
+      inset: 0 0 -6px;
+      mask: radial-gradient(circle 6px at 10px 0, #0000 92%, #000) 0 0 / 20px 100%;
+    }
+
+    &::after {
+      background: linear-gradient(214deg, #0000 62%, rgb(0 0 0 / var(--ticket-shade)));
+    }
+  }
+
+  .stub {
+    clip-path: var(--narrow-stub);
+
+    &::before {
+      inset: -6px 0 0;
+      mask: radial-gradient(circle 6px at 10px 100%, #0000 92%, #000) 0 0 / 20px 100%;
+    }
+
+    &::after {
+      background: linear-gradient(-70deg, #0000 45%, rgb(0 0 0 / var(--ticket-shade)));
+    }
+  }
+
+  .pic {
+    clip-path: none;
+  }
+}
