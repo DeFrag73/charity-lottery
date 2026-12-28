@@ -91,7 +91,7 @@ export class StarLine implements AfterViewInit {
 
     const width = this.root().offsetWidth;
     this.heroSize = small
-      ? Math.min(width * 0.8, seat.height * 1.25)
+      ? Math.min(width * 0.58, seat.height * 0.9)
       : Math.min(seat.width * 1.02, seat.height * 0.98, 560);
     this.roadSize = small ? 50 : 98;
     this.ticketSize = hand.width * 0.2;
@@ -128,19 +128,24 @@ export class StarLine implements AfterViewInit {
     const hand = this.boxOf('hand');
     const stops = this.boxes('[data-line="stop"]');
     const seatY = (seat.top + seat.bottom) / 2;
+    const smooth = innerWidth < 1100;
     const storyX = small ? width - 30 : Math.min(width * 0.76, width / 2 + 400);
 
     const points: Point[] = [
       [width + 40, Math.max(seatY - seat.height * (small ? 0.42 : 0.5), 50)],
       [(seat.left + seat.right) / 2, seatY],
-      [storyX, story.top + story.height * (small ? 0.2 : 0.14)],
-      [small ? storyX : storyX + 30, story.top + story.height * (small ? 0.5 : 0.36)],
+      ...(small
+        ? [[storyX, story.top + story.height * 0.5] as Point]
+        : [
+            [storyX, story.top + story.height * 0.14] as Point,
+            [storyX + 30, story.top + story.height * 0.36] as Point,
+          ]),
       [width * (small ? 0.42 : 0.52), story.bottom - story.height * (small ? 0.2 : 0.24)],
     ];
 
     if (small) {
       const intro = this.boxOf('intro');
-      points.push([width - 26, intro.top - 6], [width - 26, intro.bottom]);
+      points.push([width - 26, (intro.top + intro.bottom) / 2]);
     }
 
     stops.forEach((stop, index) => {
@@ -155,6 +160,12 @@ export class StarLine implements AfterViewInit {
       const x = ticketOnLeft ? Math.min(from + offset, width - 22) : Math.max(to - offset, 22);
       const bend = (small ? 4 : Math.min((to - from) * 0.2, 90)) * (ticketOnLeft ? 1 : -1);
 
+      // На вузьких екранах одна точка на квиток: лінія плавно ховається під його кути.
+      if (smooth) {
+        points.push([x, (stop.top + stop.bottom) / 2]);
+        return;
+      }
+
       points.push(
         [x, stop.top + stop.height * 0.08],
         [x + bend, stop.top + stop.height * 0.5],
@@ -164,7 +175,7 @@ export class StarLine implements AfterViewInit {
 
     if (small) {
       const cta = this.boxOf('cta');
-      points.push([width - 26, cta.top + 90], [width - 26, cta.bottom - 10]);
+      points.push([width - 26, (cta.top + cta.bottom) / 2]);
     }
 
     points.push([hand.left + hand.width * 0.44, hand.top - hand.height * 0.105]);
